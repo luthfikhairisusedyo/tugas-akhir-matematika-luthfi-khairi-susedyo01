@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Akhir Matematika - Luthfi Khairi Susedyo - Real Number</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #3498db;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .hasil {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tugas Akhir Matematika</h1>
+    <p>Materi: Bilangan Real (Real Number)</p>
+</header>
+
+<div class="container">
+    <h2>Kalkulator Bilangan Real</h2>
+
+    <label>Bilangan Pertama</label>
+    <input type="number" id="a" step="any">
+
+    <label>Bilangan Kedua</label>
+    <input type="number" id="b" step="any">
+
+    <label>Operasi</label>
+    <select id="operasi">
+        <option value="tambah">Penjumlahan</option>
+        <option value="kurang">Pengurangan</option>
+        <option value="kali">Perkalian</option>
+        <option value="bagi">Pembagian</option>
+        <option value="abs">Nilai Absolut</option>
+        <option value="banding">Perbandingan</option>
+    </select>
+
+    <button onclick="hitung()">Hitung</button>
+
+    <div class="hasil" id="hasil">
+        Hasil akan muncul di sini
+    </div>
+</div>
+
+<footer>
+    © 2025 | Tugas Akhir Matematika – Real Number
+</footer>
+
+<script>
+function hitung() {
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let op = document.getElementById("operasi").value;
+    let hasil;
+
+    if (isNaN(a)) {
+        hasil = "Masukkan bilangan pertama!";
+    } else {
+        switch(op) {
+            case "tambah":
+                hasil = a + b;
+                break;
+            case "kurang":
+                hasil = a - b;
+                break;
+            case "kali":
+                hasil = a * b;
+                break;
+            case "bagi":
+                hasil = (b === 0) ? "Tidak bisa dibagi nol" : a / b;
+                break;
+            case "abs":
+                hasil = "Nilai absolut dari " + a + " = " + Math.abs(a);
+                break;
+            case "banding":
+                if (a > b) hasil = a + " lebih besar dari " + b;
+                else if (a < b) hasil = a + " lebih kecil dari " + b;
+                else hasil = a + " sama dengan " + b;
+                break;
+        }
+    }
+
+    document.getElementById("hasil").innerText = hasil;
+}
+</script>
+
+</body>
+</html>
